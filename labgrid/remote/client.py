@@ -254,6 +254,8 @@ class ClientSession:
             old = group[resource_name].data
             group[resource_name].data = resource
         if self.monitor:
+            if self.args.exporter and exporter != self.args.exporter:
+                return
             if "cls" in resource and not old:
                 print(f"Resource {exporter}/{group_name}/{resource['cls']}/{resource_name} created: {resource}")
             elif "cls" in resource and old:
@@ -1887,6 +1889,7 @@ def get_parser(auto_doc_mode=False) -> "argparse.ArgumentParser | AutoProgramArg
         subparser.set_defaults(func=ClientSession.complete)
 
     subparser = subparsers.add_parser("monitor", help="monitor events from the coordinator")
+    subparser.add_argument("-e", "--exporter")
     subparser.set_defaults(func=ClientSession.do_monitor)
 
     subparser = subparsers.add_parser("resources", aliases=("r",), help="list available resources")
