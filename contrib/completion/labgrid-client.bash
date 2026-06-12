@@ -128,6 +128,27 @@ _labgrid_client_generic_subcommand() {
 # subcommand functions below #
 ##############################
 
+_labgrid_client_monitor()
+{
+    local cur prev words cword
+    _init_completion || return
+
+    case "$prev" in
+    -e|--exporter)
+        _labgrid_complete_exporters "$cur"
+        return
+        ;;
+    esac
+
+    case "${cur}" in
+    -*)
+        local options="--exporter \
+                       $_labgrid_shared_options"
+        COMPREPLY=( $(compgen -W "$options" -- "$cur") )
+        ;;
+    esac
+}
+
 _labgrid_client_resources()
 {
     local cur prev words cword
